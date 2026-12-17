@@ -477,6 +477,12 @@ isOneToOne: false
                            },
 "resolver_pendencia":
 { Args: { "p_decisao"?: string,"p_pendencia_id": string }; Returns: Json
+                           },
+"resumo_periodo":
+{ Args: { "p_fim": string,"p_inicio": string,"p_lojas"?: (string)[] }; Returns: Json
+                           },
+"serie_periodo":
+{ Args: { "p_fim": string,"p_granularidade": string,"p_inicio": string,"p_lojas"?: (string)[] }; Returns: Json
                            }
           }
           Enums: {

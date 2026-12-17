@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   diferencaDiasIso,
+  formatarVariacaoBps,
+  formatarVariacaoPontosPercentuais,
   ehDataIsoValida,
   hojeEmSaoPaulo,
   montarComparacao,
@@ -9,6 +11,7 @@ import {
   resolverPeriodo,
   somarAnosComClamp,
   somarDiasIso,
+  variacaoBps,
 } from "./periodos";
 
 describe("hojeEmSaoPaulo", () => {
@@ -233,5 +236,24 @@ describe("periodoAnterior encerrado e personalizado", () => {
       inicio: "2026-12-04",
       fim: "2026-12-09",
     });
+  });
+});
+
+describe("variacao entre periodos", () => {
+  it("calcula variacao em bps e trata base zero como sem base", () => {
+    expect(variacaoBps(1100, 1000)).toBe(1000);
+    expect(variacaoBps(900, 1000)).toBe(-1000);
+    expect(variacaoBps(100, 0)).toBeNull();
+    expect(variacaoBps(0, 0)).toBeNull();
+    expect(formatarVariacaoBps(1000)).toContain("10%");
+    expect(formatarVariacaoBps(-1000)).toContain("▼");
+    expect(formatarVariacaoBps(null)).toBe("sem base");
+  });
+
+  it("margem percentual varia em pontos percentuais", () => {
+    expect(formatarVariacaoPontosPercentuais(2700, 2000)).toContain("7");
+    expect(formatarVariacaoPontosPercentuais(2700, 2000)).toContain("p.p.");
+    expect(formatarVariacaoPontosPercentuais(null, 2000)).toBe("sem base");
+    expect(formatarVariacaoPontosPercentuais(2000, 2700)).toContain("▼");
   });
 });

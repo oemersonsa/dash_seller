@@ -181,6 +181,46 @@ export function periodoAnoAnterior(atual: Periodo, hojeIso: string): Periodo {
   };
 }
 
+// Variacao entre periodos comparados, em pontos-base.
+// Base zero nao tem variacao: quem mostra usa "sem base" (01-produto).
+export function variacaoBps(atual: number, anterior: number): number | null {
+  if (anterior === 0) {
+    return null;
+  }
+  return Math.round(((atual - anterior) / Math.abs(anterior)) * 10000);
+}
+
+export function formatarVariacaoBps(bps: number | null): string {
+  if (bps === null) {
+    return "sem base";
+  }
+  const percentual = new Intl.NumberFormat("pt-BR", {
+    style: "percent",
+    maximumFractionDigits: 1,
+  }).format(Math.abs(bps) / 10000);
+  if (bps > 0) return `▲ +${percentual}`;
+  if (bps < 0) return `▼ −${percentual}`;
+  return `● ${percentual}`;
+}
+
+// Variacao da margem percentual e em pontos percentuais, nao em %.
+export function formatarVariacaoPontosPercentuais(
+  atualBps: number | null,
+  anteriorBps: number | null,
+): string {
+  if (atualBps === null || anteriorBps === null) {
+    return "sem base";
+  }
+  const diferenca = atualBps - anteriorBps;
+  const numero = new Intl.NumberFormat("pt-BR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 2,
+  }).format(Math.abs(diferenca) / 100);
+  if (diferenca > 0) return `▲ +${numero} p.p.`;
+  if (diferenca < 0) return `▼ −${numero} p.p.`;
+  return "● 0 p.p.";
+}
+
 export type ComparacaoPeriodos = {
   atual: Periodo;
   anterior: Periodo;
