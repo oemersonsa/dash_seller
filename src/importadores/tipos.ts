@@ -52,6 +52,9 @@ export interface Importador {
   // Relatorios reais podem ter linhas de titulo antes do cabecalho
   // (ex.: Mercado Livre). Retorna o indice da linha de cabecalho ou -1.
   localizarCabecalho?(linhas: readonly (readonly unknown[])[]): number;
+  // Linhas descritivas logo apos o cabecalho (ex.: TikTok traz a
+  // definicao de cada coluna na linha seguinte), puladas na leitura.
+  linhasParaPularAposCabecalho?: number;
 }
 
 export type ResultadoLeituraArquivo =

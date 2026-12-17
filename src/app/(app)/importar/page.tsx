@@ -53,8 +53,9 @@ export default async function PaginaImportar() {
     <>
       <h1 className="text-2xl font-semibold text-tinta">Importar</h1>
       <p className="mt-2 text-tinta/70">
-        Envie o relatório de vendas do Mercado Livre: o arquivo é lido
-        no navegador, você confere a prévia e confirma.
+        Envie o relatório de vendas (Mercado Livre, Shopee, TikTok,
+        SHEIN ou Loja Integrada): o arquivo é lido no navegador, você
+        confere a prévia e confirma.
       </p>
 
       <section className="mt-6 max-w-2xl rounded-md border border-tinta/10 bg-superficie p-4">

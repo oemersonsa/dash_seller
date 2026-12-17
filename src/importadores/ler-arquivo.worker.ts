@@ -87,7 +87,9 @@ function lerArquivo(buffer: ArrayBuffer): ResultadoLeituraArquivo {
   const porNumero = new Map<string, { numero: number; registro: RegistroCanonico }>();
   const linhas: LinhaImportacao[] = [];
 
-  for (let i = indiceCabecalho + 1; i < linhasBrutas.length; i++) {
+  const primeiraLinhaDados =
+    indiceCabecalho + 1 + (adaptador.linhasParaPularAposCabecalho ?? 0);
+  for (let i = primeiraLinhaDados; i < linhasBrutas.length; i++) {
     const bruta = linhasBrutas[i];
     if (bruta.every((celula) => celula === null || celula === "")) {
       continue;

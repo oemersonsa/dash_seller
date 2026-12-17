@@ -16,3 +16,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+AGENTS.md
+LEIA-ME.md
+STATUS.md
+opencode.json
