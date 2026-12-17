@@ -39,6 +39,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"importacao_linhas": {
+                  Row: {
+                    "anterior": Json | null,"atualizado_em": string,"criado_em": string,"dados_canonicos": NonNullable<Json>,"erro": string | null,"id": string,"importacao_id": string,"numero": number,"pedido_id": string | null,"resultado": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "anterior"?: Json | null,"atualizado_em"?: string,"criado_em"?: string,"dados_canonicos": NonNullable<Json>,"erro"?: string | null,"id"?: string,"importacao_id": string,"numero": number,"pedido_id"?: string | null,"resultado": string
+                  }
+                  Update: {
+                    "anterior"?: Json | null,"atualizado_em"?: string,"criado_em"?: string,"dados_canonicos"?: NonNullable<Json>,"erro"?: string | null,"id"?: string,"importacao_id"?: string,"numero"?: number,"pedido_id"?: string | null,"resultado"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "importacao_linhas_importacao_id_fkey"
+      columns: ["importacao_id"]
+isOneToOne: false
+      referencedRelation: "importacoes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"importacoes": {
+                  Row: {
+                    "aplicado_em": string | null,"arquivo_hash": string,"atualizado_em": string,"contagens": NonNullable<Json>,"criado_em": string,"id": string,"loja_id": string,"nome_arquivo": string,"relatorio": string,"status": string,"usuario_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aplicado_em"?: string | null,"arquivo_hash": string,"atualizado_em"?: string,"contagens"?: NonNullable<Json>,"criado_em"?: string,"id"?: string,"loja_id": string,"nome_arquivo"?: string,"relatorio": string,"status"?: string,"usuario_id"?: string | null
+                  }
+                  Update: {
+                    "aplicado_em"?: string | null,"arquivo_hash"?: string,"atualizado_em"?: string,"contagens"?: NonNullable<Json>,"criado_em"?: string,"id"?: string,"loja_id"?: string,"nome_arquivo"?: string,"relatorio"?: string,"status"?: string,"usuario_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "importacoes_loja_id_fkey"
+      columns: ["loja_id"]
+isOneToOne: false
+      referencedRelation: "lojas"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"impostos": {
                   Row: {
                     "aliquota_bps": number,"atualizado_em": string,"criado_em": string,"id": string,"vigente_desde": string
@@ -98,6 +138,12 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "lancamentos_importacao_fk"
+      columns: ["importacao_id"]
+isOneToOne: false
+      referencedRelation: "importacoes"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "lancamentos_pedido_id_fkey"
       columns: ["pedido_id"]
 isOneToOne: false
@@ -271,10 +317,19 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "custo_vigente_em":
+            "confirmar_importacao":
+{ Args: { "p_importacao_id": string }; Returns: Json
+                           },
+"criar_previsualizacao":
+{ Args: { "p_arquivo_hash": string,"p_arquivo_nome": string,"p_importacao_id"?: string,"p_linhas": Json,"p_loja_id": string,"p_relatorio": string }; Returns: Json
+                           },
+"custo_vigente_em":
 { Args: { "p_data": string,"p_produto_id": string }; Returns: {
               "custo": number,"embalagem": number
             }[]
+                           },
+"desfazer_importacao":
+{ Args: { "p_importacao_id": string }; Returns: Json
                            },
 "eh_administrador":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -287,6 +342,9 @@ isOneToOne: false
                            },
 "perfil_tem_papel":
 { Args: { "papeis": (string)[] }; Returns: boolean
+                           },
+"rank_status":
+{ Args: { "p_status": string }; Returns: number
                            }
           }
           Enums: {

@@ -8,6 +8,11 @@ test("sem sessão, /painel redireciona para o login", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("sem sessão, /importar também redireciona para o login", async ({ page }) => {
+  await page.goto("/importar");
+  await expect(page).toHaveURL(/\/login\?next=%2Fimportar/);
+});
+
 test("login com credenciais inválidas mostra erro", async ({ page }) => {
   await page.goto("/login");
   await page.getByLabel("E-mail").fill("pessoa@exemplo.com");
