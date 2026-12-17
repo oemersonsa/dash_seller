@@ -1,12 +1,8 @@
+import type { PapelUsuario } from "@/domain/papeis";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
-import { criarClienteServidor } from "@/lib/supabase/server";
-import type { PapelUsuario } from "./schemas";
 
-export type PerfilAtual = {
-  usuarioId: string;
-  papel: PapelUsuario;
-  ativo: boolean;
-};
+export { buscarPerfilAtual } from "@/lib/auth/perfil";
+export type { PerfilAtual } from "@/lib/auth/perfil";
 
 export type UsuarioListado = {
   id: string;
@@ -15,31 +11,6 @@ export type UsuarioListado = {
   papel: PapelUsuario;
   ativo: boolean;
 };
-
-export async function buscarPerfilAtual(): Promise<PerfilAtual | null> {
-  const supabase = await criarClienteServidor();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) {
-    return null;
-  }
-
-  const { data } = await supabase
-    .from("perfis_usuario")
-    .select("papel, ativo")
-    .eq("id", user.id)
-    .single();
-  if (!data) {
-    return null;
-  }
-
-  return {
-    usuarioId: user.id,
-    papel: data.papel as PapelUsuario,
-    ativo: data.ativo,
-  };
-}
 
 export async function listarUsuarios(): Promise<UsuarioListado[]> {
   const admin = criarClienteAdmin();

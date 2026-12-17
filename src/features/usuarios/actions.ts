@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { registrarAuditoria } from "@/lib/auditoria";
 import { criarClienteAdmin } from "@/lib/supabase/admin";
 import { buscarPerfilAtual, type PerfilAtual } from "./queries";
 import {
@@ -32,28 +33,6 @@ async function obterOrigem() {
   const protocolo = cabecalhos.get("x-forwarded-proto") ?? "http";
   const host = cabecalhos.get("host") ?? "localhost:3000";
   return `${protocolo}://${host}`;
-}
-
-async function registrarAuditoria(
-  usuarioId: string,
-  acao: string,
-  antes: Record<string, string | boolean> | null,
-  depois: Record<string, string | boolean> | null,
-) {
-  const admin = criarClienteAdmin();
-  const { error } = await admin.from("auditoria").insert({
-    usuario_id: usuarioId,
-    acao,
-    entidade: "perfis_usuario",
-    antes,
-    depois,
-  });
-  if (error) {
-    console.error("Erro ao registrar auditoria", {
-      acao,
-      mensagem: error.message,
-    });
-  }
 }
 
 export async function convidar(
@@ -90,7 +69,12 @@ export async function convidar(
     };
   }
 
-  await registrarAuditoria(admin.usuarioId, "convidar_usuario", null, {
+  await registrarAuditoria(
+    admin.usuarioId,
+    "convidar_usuario",
+    "perfis_usuario",
+    null,
+    {
     email: parsed.data.email,
     nome: parsed.data.nome,
     papel: parsed.data.papel,
@@ -140,6 +124,7 @@ export async function definirPapel(
   await registrarAuditoria(
     admin.usuarioId,
     "definir_papel",
+    "perfis_usuario",
     antes,
     { papel: parsed.data.papel },
   );
@@ -186,6 +171,7 @@ export async function definirAtivo(
   await registrarAuditoria(
     admin.usuarioId,
     parsed.data.ativo ? "ativar_usuario" : "desativar_usuario",
+    "perfis_usuario",
     antes,
     { ativo: parsed.data.ativo },
   );

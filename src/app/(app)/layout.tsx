@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { Navegacao } from "@/components/navegacao";
-import { buscarPerfilAtual } from "@/features/usuarios/queries";
+import { buscarPerfilAtual } from "@/lib/auth/perfil";
 
 export default async function LayoutAplicativo({
   children,

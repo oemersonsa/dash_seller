@@ -1,20 +1,8 @@
 import { z } from "zod";
+import { papeisUsuario } from "@/domain/papeis";
 
-export const papeisUsuario = [
-  "admin",
-  "gerente",
-  "operador",
-  "leitor",
-] as const;
-
-export type PapelUsuario = (typeof papeisUsuario)[number];
-
-export const rotulosPapel: Record<PapelUsuario, string> = {
-  admin: "Admin",
-  gerente: "Gerente",
-  operador: "Operador",
-  leitor: "Leitor",
-};
+export { papeisUsuario, rotulosPapel } from "@/domain/papeis";
+export type { PapelUsuario } from "@/domain/papeis";
 
 const email = z
   .string({ error: "Informe o e-mail." })

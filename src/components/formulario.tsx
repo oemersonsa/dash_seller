@@ -68,3 +68,39 @@ export function BotaoEnviar({
     </button>
   );
 }
+
+export function CampoSelecao({
+  id,
+  rotulo,
+  nome,
+  opcoes,
+}: {
+  id: string;
+  rotulo: string;
+  nome: string;
+  opcoes: { valor: string; rotulo: string }[];
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm font-medium text-tinta">
+        {rotulo}
+      </label>
+      <select
+        id={id}
+        name={nome}
+        required
+        defaultValue=""
+        className="mt-1 flex min-h-11 w-full rounded-md border border-tinta/20 bg-superficie px-3 text-tinta"
+      >
+        <option value="" disabled>
+          Selecione
+        </option>
+        {opcoes.map((opcao) => (
+          <option key={opcao.valor} value={opcao.valor}>
+            {opcao.rotulo}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}

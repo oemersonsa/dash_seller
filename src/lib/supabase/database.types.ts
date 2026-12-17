@@ -19,6 +19,60 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"custos_produto": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"custo": number,"embalagem": number,"id": string,"produto_id": string,"vigente_desde": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"criado_em"?: string,"custo": number,"embalagem"?: number,"id"?: string,"produto_id": string,"vigente_desde": string
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"criado_em"?: string,"custo"?: number,"embalagem"?: number,"id"?: string,"produto_id"?: string,"vigente_desde"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "custos_produto_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "produtos"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"impostos": {
+                  Row: {
+                    "aliquota_bps": number,"atualizado_em": string,"criado_em": string,"id": string,"vigente_desde": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aliquota_bps": number,"atualizado_em"?: string,"criado_em"?: string,"id"?: string,"vigente_desde": string
+                  }
+                  Update: {
+                    "aliquota_bps"?: number,"atualizado_em"?: string,"criado_em"?: string,"id"?: string,"vigente_desde"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"lojas": {
+                  Row: {
+                    "ativa": boolean,"atualizado_em": string,"criado_em": string,"id": string,"nome": string,"plataforma_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ativa"?: boolean,"atualizado_em"?: string,"criado_em"?: string,"id"?: string,"nome": string,"plataforma_id": string
+                  }
+                  Update: {
+                    "ativa"?: boolean,"atualizado_em"?: string,"criado_em"?: string,"id"?: string,"nome"?: string,"plataforma_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lojas_plataforma_id_fkey"
+      columns: ["plataforma_id"]
+isOneToOne: false
+      referencedRelation: "plataformas"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"perfis_usuario": {
                   Row: {
                     "ativo": boolean,"atualizado_em": string,"criado_em": string,"id": string,"nome": string,"papel": string
@@ -33,14 +87,82 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"plataformas": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"id": string,"nome": string,"slug": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"criado_em"?: string,"id"?: string,"nome": string,"slug": string
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"criado_em"?: string,"id"?: string,"nome"?: string,"slug"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"produtos": {
+                  Row: {
+                    "ativo": boolean,"atualizado_em": string,"criado_em": string,"id": string,"nome": string,"sku_interno": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ativo"?: boolean,"atualizado_em"?: string,"criado_em"?: string,"id"?: string,"nome": string,"sku_interno": string
+                  }
+                  Update: {
+                    "ativo"?: boolean,"atualizado_em"?: string,"criado_em"?: string,"id"?: string,"nome"?: string,"sku_interno"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"skus_plataforma": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"id": string,"loja_id": string,"produto_id": string,"sku_externo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"criado_em"?: string,"id"?: string,"loja_id": string,"produto_id": string,"sku_externo": string
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"criado_em"?: string,"id"?: string,"loja_id"?: string,"produto_id"?: string,"sku_externo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "skus_plataforma_loja_id_fkey"
+      columns: ["loja_id"]
+isOneToOne: false
+      referencedRelation: "lojas"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "skus_plataforma_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "produtos"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            "eh_administrador":
+            "custo_vigente_em":
+{ Args: { "p_data": string,"p_produto_id": string }; Returns: {
+              "custo": number,"embalagem": number
+            }[]
+                           },
+"eh_administrador":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"imposto_vigente_em":
+{ Args: { "p_data": string }; Returns: number
+                           },
+"papel_atual":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"perfil_tem_papel":
+{ Args: { "papeis": (string)[] }; Returns: boolean
                            }
           }
           Enums: {
