@@ -109,6 +109,32 @@ isOneToOne: false
       referencedColumns: ["pedido_id"]
     }
                   ]
+                },"fechamentos": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"fechado_por": string | null,"foto": NonNullable<Json>,"id": string,"mes": string,"plataforma_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"criado_em"?: string,"fechado_por"?: string | null,"foto": NonNullable<Json>,"id"?: string,"mes": string,"plataforma_id"?: string | null
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"criado_em"?: string,"fechado_por"?: string | null,"foto"?: NonNullable<Json>,"id"?: string,"mes"?: string,"plataforma_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fechamentos_fechado_por_fkey"
+      columns: ["fechado_por"]
+isOneToOne: false
+      referencedRelation: "perfis_usuario"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fechamentos_plataforma_id_fkey"
+      columns: ["plataforma_id"]
+isOneToOne: false
+      referencedRelation: "plataformas"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"importacao_linhas": {
                   Row: {
                     "anterior": Json | null,"atualizado_em": string,"criado_em": string,"dados_canonicos": NonNullable<Json>,"erro": string | null,"id": string,"importacao_id": string,"numero": number,"pedido_id": string | null,"resultado": string
@@ -494,6 +520,9 @@ isOneToOne: false
 "eh_administrador":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"fechar_mes":
+{ Args: { "p_mes": string,"p_plataforma_id"?: string }; Returns: Json
+                           },
 "imposto_vigente_em":
 { Args: { "p_data": string }; Returns: number
                            },
@@ -505,6 +534,12 @@ isOneToOne: false
                            },
 "rank_status":
 { Args: { "p_status": string }; Returns: number
+                           },
+"ranking_produtos":
+{ Args: { "p_fim": string,"p_inicio": string,"p_limite"?: number,"p_lojas"?: (string)[] }; Returns: Json
+                           },
+"reabrir_mes":
+{ Args: { "p_mes": string,"p_plataforma_id"?: string }; Returns: Json
                            },
 "recalcular_status_devolucao":
 { Args: { "p_pedido_id": string }; Returns: undefined

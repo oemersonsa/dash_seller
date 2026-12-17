@@ -53,7 +53,7 @@ export function Navegacao() {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-tinta/10 bg-superficie md:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-tinta/10 bg-superficie print:hidden md:flex">
         <div className="flex h-16 items-center border-b border-tinta/10 px-4">
           <span className="font-semibold text-tinta">Controle de vendas</span>
         </div>
@@ -97,7 +97,7 @@ export function Navegacao() {
       {maisAberto ? (
         <div
           id="menu-mais"
-          className="fixed inset-x-0 bottom-16 z-40 border-t border-tinta/10 bg-superficie md:hidden"
+          className="fixed inset-x-0 bottom-16 z-40 border-t border-tinta/10 bg-superficie print:hidden md:hidden"
         >
           <nav aria-label="Mais" className="flex flex-col">
             {itensMais.map((item) => {
@@ -136,7 +136,7 @@ export function Navegacao() {
 
       <nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-tinta/10 bg-superficie pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-tinta/10 bg-superficie pb-[env(safe-area-inset-bottom)] print:hidden md:hidden"
       >
         {itensPrincipais.map((item) => {
           const ativo = estaAtivo(caminho, item.href);
