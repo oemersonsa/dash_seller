@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fundo: #f4f6f8;
+  --color-superficie: #ffffff;
+  --color-tinta: #16212e;
+  --color-primaria: #2546a8;
+  --color-positivo: #0e7452;
+  --color-negativo: #b3261e;
+  --color-atencao: #8a5b00;
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --radius-md: 6px;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primaria);
+    outline-offset: 2px;
+  }
+}
