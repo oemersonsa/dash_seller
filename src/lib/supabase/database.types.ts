@@ -53,6 +53,64 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"itens_pedido": {
+                  Row: {
+                    "atualizado_em": string,"chave_item": string,"criado_em": string,"custo_unit": number | null,"embalagem_unit": number | null,"id": string,"pedido_id": string,"preco_unit": number,"produto_id": string | null,"quantidade": number,"sku_externo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"chave_item": string,"criado_em"?: string,"custo_unit"?: number | null,"embalagem_unit"?: number | null,"id"?: string,"pedido_id": string,"preco_unit": number,"produto_id"?: string | null,"quantidade": number,"sku_externo": string
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"chave_item"?: string,"criado_em"?: string,"custo_unit"?: number | null,"embalagem_unit"?: number | null,"id"?: string,"pedido_id"?: string,"preco_unit"?: number,"produto_id"?: string | null,"quantidade"?: number,"sku_externo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "itens_pedido_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "pedidos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "itens_pedido_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "v_pedido_margem"
+      referencedColumns: ["pedido_id"]
+    },{
+      foreignKeyName: "itens_pedido_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "produtos"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"lancamentos": {
+                  Row: {
+                    "atualizado_em": string,"chave_origem": string,"criado_em": string,"data": string,"id": string,"importacao_id": string | null,"origem": string,"pedido_id": string,"tipo": string,"valor": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"chave_origem": string,"criado_em"?: string,"data": string,"id"?: string,"importacao_id"?: string | null,"origem": string,"pedido_id": string,"tipo": string,"valor": number
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"chave_origem"?: string,"criado_em"?: string,"data"?: string,"id"?: string,"importacao_id"?: string | null,"origem"?: string,"pedido_id"?: string,"tipo"?: string,"valor"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lancamentos_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "pedidos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "lancamentos_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "v_pedido_margem"
+      referencedColumns: ["pedido_id"]
+    }
+                  ]
                 },"lojas": {
                   Row: {
                     "ativa": boolean,"atualizado_em": string,"criado_em": string,"id": string,"nome": string,"plataforma_id": string
@@ -70,6 +128,26 @@ isOneToOne: false
       columns: ["plataforma_id"]
 isOneToOne: false
       referencedRelation: "plataformas"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"pedidos": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"data_venda": string,"id": string,"imposto_bps": number,"loja_id": string,"numero_externo": string,"qualidade": string | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"criado_em"?: string,"data_venda": string,"id"?: string,"imposto_bps": number,"loja_id": string,"numero_externo": string,"qualidade"?: string | null,"status"?: string
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"criado_em"?: string,"data_venda"?: string,"id"?: string,"imposto_bps"?: number,"loja_id"?: string,"numero_externo"?: string,"qualidade"?: string | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pedidos_loja_id_fkey"
+      columns: ["loja_id"]
+isOneToOne: false
+      referencedRelation: "lojas"
       referencedColumns: ["id"]
     }
                   ]
@@ -144,7 +222,53 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "v_itens_pedido_operador": {
+                  Row: {
+                    "atualizado_em": string,"chave_item": string,"criado_em": string,"id": string,"pedido_id": string,"preco_unit": number,"produto_id": string | null,"quantidade": number,"sku_externo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "atualizado_em"?: string | null,"chave_item"?: string | null,"criado_em"?: string | null,"id"?: string | null,"pedido_id"?: string | null,"preco_unit"?: number | null,"produto_id"?: string | null,"quantidade"?: number | null,"sku_externo"?: string | null
+                         }
+                        Update: {
+                           "atualizado_em"?: string | null,"chave_item"?: string | null,"criado_em"?: string | null,"id"?: string | null,"pedido_id"?: string | null,"preco_unit"?: number | null,"produto_id"?: string | null,"quantidade"?: number | null,"sku_externo"?: string | null
+                         }
+                        Relationships: [
+                    {
+      foreignKeyName: "itens_pedido_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "pedidos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "itens_pedido_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "v_pedido_margem"
+      referencedColumns: ["pedido_id"]
+    },{
+      foreignKeyName: "itens_pedido_produto_id_fkey"
+      columns: ["produto_id"]
+isOneToOne: false
+      referencedRelation: "produtos"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_pedido_margem": {
+                  Row: {
+                    "custo_total": number,"data_venda": string,"embalagem_total": number,"faturamento_bruto": number,"imposto_bps": number,"imposto_valor": number | null,"loja_id": string,"margem": number | null,"margem_pct_bps": number | null,"margem_provisoria": boolean,"numero_externo": string,"pedido_id": string,"soma_lancamentos": number,"status": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "pedidos_loja_id_fkey"
+      columns: ["loja_id"]
+isOneToOne: false
+      referencedRelation: "lojas"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Functions: {
             "custo_vigente_em":
