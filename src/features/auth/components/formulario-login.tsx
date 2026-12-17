@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { entrar, type EstadoFormulario } from "../actions";
-import { Alerta, BotaoEnviar, Campo } from "./campo";
+import { Alerta, BotaoEnviar, Campo } from "@/components/formulario";
 
 export function FormularioLogin({ proximo }: { proximo?: string }) {
   const [estado, enviar, pendente] = useActionState<

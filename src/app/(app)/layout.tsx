@@ -1,19 +1,16 @@
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { Navegacao } from "@/components/navegacao";
-import { criarClienteServidor } from "@/lib/supabase/server";
+import { buscarPerfilAtual } from "@/features/usuarios/queries";
 
 export default async function LayoutAplicativo({
   children,
 }: {
   children: ReactNode;
 }) {
-  const supabase = await criarClienteServidor();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) {
-    redirect("/login");
+  const perfil = await buscarPerfilAtual();
+  if (!perfil?.ativo) {
+    redirect("/login?erro=sem-perfil");
   }
 
   return (

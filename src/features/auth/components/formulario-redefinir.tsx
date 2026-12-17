@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { redefinirSenha, type EstadoFormulario } from "../actions";
-import { Alerta, BotaoEnviar, Campo } from "./campo";
+import { Alerta, BotaoEnviar, Campo } from "@/components/formulario";
 
 export function FormularioRedefinir() {
   const [estado, enviar, pendente] = useActionState<

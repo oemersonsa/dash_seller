@@ -58,6 +58,14 @@ describe("atualizarSessao (proxy)", () => {
     expect((await atualizarSessao(requisicao("/redefinir"))).status).toBe(200);
   });
 
+  it("com sessao, /login com erro sem-perfil nao redireciona (conta bloqueada)", async () => {
+    mocks.getUser.mockResolvedValue({ data: { user: { id: "1" } } });
+    const resposta = await atualizarSessao(
+      requisicao("/login?erro=sem-perfil"),
+    );
+    expect(resposta.status).toBe(200);
+  });
+
   it("nao redireciona POST de signout sem sessao", async () => {
     mocks.getUser.mockResolvedValue({ data: { user: null } });
     const resposta = await atualizarSessao(

@@ -22,6 +22,14 @@ export default async function PaginaLogin({
           solicite um novo link de recuperação.
         </p>
       ) : null}
+      {erro === "sem-perfil" ? (
+        <p
+          role="alert"
+          className="mb-4 rounded-md border border-atencao bg-superficie px-3 py-2 text-sm text-atencao"
+        >
+          Sua conta está sem perfil ativo. Fale com um administrador.
+        </p>
+      ) : null}
       <FormularioLogin proximo={next} />
     </>
   );

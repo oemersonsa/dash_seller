@@ -47,9 +47,14 @@ export async function atualizarSessao(
     return NextResponse.redirect(destino);
   }
 
+  const loginComAviso =
+    caminho === "/login" &&
+    request.nextUrl.searchParams.get("erro") === "sem-perfil";
+
   if (
     user &&
     ehLeitura &&
+    !loginComAviso &&
     (caminho === "/" || caminho === "/login" || caminho === "/recuperar")
   ) {
     return NextResponse.redirect(new URL("/painel", request.url));

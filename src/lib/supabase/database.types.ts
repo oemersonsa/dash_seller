@@ -5,7 +5,21 @@ export type Database = {
   
   "public": {
           Tables: {
-            "perfis_usuario": {
+            "auditoria": {
+                  Row: {
+                    "acao": string,"antes": Json | null,"atualizado_em": string,"criado_em": string,"depois": Json | null,"entidade": string,"id": string,"usuario_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acao": string,"antes"?: Json | null,"atualizado_em"?: string,"criado_em"?: string,"depois"?: Json | null,"entidade": string,"id"?: string,"usuario_id": string
+                  }
+                  Update: {
+                    "acao"?: string,"antes"?: Json | null,"atualizado_em"?: string,"criado_em"?: string,"depois"?: Json | null,"entidade"?: string,"id"?: string,"usuario_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"perfis_usuario": {
                   Row: {
                     "ativo": boolean,"atualizado_em": string,"criado_em": string,"id": string,"nome": string,"papel": string
                   }
@@ -25,7 +39,9 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "eh_administrador":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           }
           }
           Enums: {
             [_ in never]: never

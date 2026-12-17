@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { solicitarRecuperacao, type EstadoFormulario } from "../actions";
-import { Alerta, BotaoEnviar, Campo } from "./campo";
+import { Alerta, BotaoEnviar, Campo } from "@/components/formulario";
 
 export function FormularioRecuperar() {
   const [estado, enviar, pendente] = useActionState<
