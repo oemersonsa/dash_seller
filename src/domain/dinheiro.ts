@@ -22,6 +22,14 @@ export function formatarCentavos(valor: number | bigint | string): string {
   }).format(Number(centavos) / 100);
 }
 
+export function formatarComSinal(centavos: number): string {
+  if (centavos === 0) {
+    return formatarCentavos(0);
+  }
+  const sinal = centavos < 0 ? "−" : "+";
+  return `${sinal}${formatarCentavos(Math.abs(centavos))}`;
+}
+
 export function converterPercentualParaBps(texto: string): number | null {
   const limpo = texto.trim().replace(/\s|%/g, "").replace(",", ".");
   if (!/^\d+(\.\d{1,2})?$/.test(limpo)) {

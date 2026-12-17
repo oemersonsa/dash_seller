@@ -131,6 +131,9 @@ declare
 begin
   select * into linha from public.v_pedido_margem
   where numero_externo = 'EX1';
+  if not found then
+    raise exception 'EX1 sem linha na v_pedido_margem';
+  end if;
   if linha.faturamento_bruto <> 10000 or linha.soma_lancamentos <> 7000
     or linha.custo_total <> 3500 or linha.embalagem_total <> 200
     or linha.imposto_valor <> 600 or linha.margem <> 2700
@@ -140,6 +143,9 @@ begin
 
   select * into linha from public.v_pedido_margem
   where numero_externo = 'EX2';
+  if not found then
+    raise exception 'EX2 sem linha na v_pedido_margem';
+  end if;
   if linha.imposto_valor <> 0 or linha.margem <> -2600
     or linha.margem_pct_bps <> -2600 then
     raise exception 'EX2 divergiu: %', linha;
@@ -147,6 +153,9 @@ begin
 
   select * into linha from public.v_pedido_margem
   where numero_externo = 'EX3';
+  if not found then
+    raise exception 'EX3 sem linha na v_pedido_margem';
+  end if;
   if linha.imposto_valor <> 0 or linha.margem <> -6100
     or linha.margem_pct_bps <> -6100 then
     raise exception 'EX3 divergiu: %', linha;
@@ -154,6 +163,9 @@ begin
 
   select * into linha from public.v_pedido_margem
   where numero_externo = 'EX4';
+  if not found then
+    raise exception 'EX4 sem linha na v_pedido_margem';
+  end if;
   if linha.soma_lancamentos <> 0 or linha.imposto_valor <> 0
     or linha.margem <> 0 or linha.margem_pct_bps <> 0
     or not linha.margem_provisoria then

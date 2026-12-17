@@ -173,11 +173,15 @@ begin
     raise exception 'preco atualizado nao foi aplicado: %', v_valor;
   end if;
 
-  -- A margem da view acompanha o preco novo (11000-1400-3500-200-660).
+  -- A margem da view acompanha o preco novo: lancamento de venda segue
+  -- 10000 (so o preco do item mudou), imposto sobre o bruto novo (660).
   select margem into v_valor from public.v_pedido_margem
   where numero_externo = 'EX100';
-  if v_valor <> 5240 then
-    raise exception 'margem apos atualizar o preco deveria ser 5240, veio %', v_valor;
+  if not found then
+    raise exception 'EX100 sem linha na v_pedido_margem';
+  end if;
+  if v_valor <> 4240 then
+    raise exception 'margem apos atualizar o preco deveria ser 4240, veio %', v_valor;
   end if;
 
   -- 6) Status que regride vira erro na previa.

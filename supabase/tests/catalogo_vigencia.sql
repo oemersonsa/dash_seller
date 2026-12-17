@@ -71,6 +71,9 @@ begin
 
   select * into linha from public.custo_vigente_em(
     'c3333333-3333-4333-8333-333333333333', '2026-01-01');
+  if not found then
+    raise exception 'custo_vigente_em sem linha na fronteira inicial';
+  end if;
   if linha.custo <> 3500 or linha.embalagem <> 200 then
     raise exception 'fronteira inicial deveria usar o custo de 2026-01-01';
   end if;

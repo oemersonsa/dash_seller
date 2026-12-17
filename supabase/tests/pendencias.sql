@@ -137,6 +137,9 @@ begin
   end if;
   select margem into v_valor from public.v_pedido_margem
   where numero_externo = 'EX300';
+  if not found then
+    raise exception 'EX300 sem linha na v_pedido_margem';
+  end if;
   if v_valor <> 4300 then
     raise exception 'margem apos resolver o sku deveria ser 4300, veio %', v_valor;
   end if;
@@ -196,6 +199,9 @@ begin
   end if;
   select margem into v_valor from public.v_pedido_margem
   where numero_externo = 'EX301';
+  if not found then
+    raise exception 'EX301 sem linha na v_pedido_margem';
+  end if;
   if v_valor <> 7300 then
     raise exception 'margem apos resolver o custo deveria ser 7300, veio %', v_valor;
   end if;

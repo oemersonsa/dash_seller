@@ -361,7 +361,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "confirmar_importacao":
+            "buscar_pedidos":
+{ Args: { "p_busca"?: string,"p_fim"?: string,"p_inicio"?: string,"p_loja_id"?: string,"p_pagina"?: number,"p_plataforma_id"?: string,"p_por_pagina"?: number,"p_status"?: string }; Returns: Json
+                           },
+"confirmar_importacao":
 { Args: { "p_importacao_id": string }; Returns: Json
                            },
 "criar_previsualizacao":
