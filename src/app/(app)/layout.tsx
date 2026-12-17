@@ -1,11 +1,21 @@
+import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { Navegacao } from "@/components/navegacao";
+import { criarClienteServidor } from "@/lib/supabase/server";
 
-export default function LayoutAplicativo({
+export default async function LayoutAplicativo({
   children,
 }: {
   children: ReactNode;
 }) {
+  const supabase = await criarClienteServidor();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    redirect("/login");
+  }
+
   return (
     <>
       <Navegacao />

@@ -4,6 +4,7 @@ import {
   Ellipsis,
   FileText,
   LayoutDashboard,
+  LogOut,
   Package,
   Receipt,
   RotateCcw,
@@ -76,6 +77,19 @@ export function Navegacao() {
             );
           })}
         </nav>
+        <form
+          action="/auth/signout"
+          method="post"
+          className="mt-auto border-t border-tinta/10 p-3"
+        >
+          <button
+            type="submit"
+            className="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-medium text-tinta hover:bg-fundo"
+          >
+            <LogOut size={20} aria-hidden="true" />
+            Sair
+          </button>
+        </form>
       </aside>
 
       {maisAberto ? (
@@ -106,6 +120,15 @@ export function Navegacao() {
               );
             })}
           </nav>
+          <form action="/auth/signout" method="post">
+            <button
+              type="submit"
+              className="flex min-h-11 w-full items-center gap-3 px-4 text-sm text-tinta"
+            >
+              <LogOut size={20} aria-hidden="true" />
+              Sair
+            </button>
+          </form>
         </div>
       ) : null}
 

@@ -1,7 +1,7 @@
 # Status
 
 Fase atual: 1 (autenticação e perfis)
-Próxima tarefa: T1.1
+Próxima tarefa: T1.2
 
 ## Feito
 - Planejamento inicial.
@@ -10,12 +10,13 @@ Próxima tarefa: T1.1
 - T0.2: Supabase CLI 3.7.0 pinado como devDependency, config local em `supabase/config.jsonc`, scripts `db:start`/`db:reset`/`db:types`, `supabase/seed.sql` vazio e tipos gerados em `src/lib/supabase/database.types.ts`. Primeira migration (`20261217162844_inicial.sql`): função `atualizar_atualizado_em()` e tabela `perfis_usuario` (id = `auth.users`, RLS ligado, policies de leitura/atualização do próprio perfil; `papel` em texto, sem valores definidos). Migration + seed aplicados do zero em Postgres temporário fora do repo, com RLS/policies conferidos, e tipos gerados pelo CLI a partir desse banco.
 - Escopo decidido na T0.2: as demais tabelas de `docs/03-dados.md` entram nas migrations das tarefas das suas features (perfis/RLS completo na T1.2, lojas/produtos na T2.1, pedidos/margem na T3.1), para não adiantar tarefas futuras.
 - T0.3: Tailwind v4 com os tokens de `docs/04-visual.md` em `@theme` (`src/app/globals.css`: fundo/superfície/tinta/primária/positivo/negativo/atenção, IBM Plex Sans via `next/font`, raio 6px, foco visível) e ícones `lucide-react`; plumbing mínimo do shadcn (`cn` em `src/lib/utils.ts` + `components.json`, nenhum componente `ui/` ainda). Layout no grupo `(app)`: menu lateral no desktop (8 áreas) e barra inferior no mobile (Painel, Pedidos, Importar, Metas, Mais — "Mais" expande Devoluções, Produtos, Relatórios, Usuários), com `aria-current` na rota atual, alvos de 44px e testes de navegação. Páginas-destino mínimas ("em construção") para todos os links; conteúdo real é das tarefas de cada tela. Conferido em 375px e 1280px (Chrome com viewport emulado, temporário fora do repo): barra com 5 itens de 75px, "Mais" abre e navega, menu lateral com item ativo destacado.
+- T1.1: login, recuperação e redefinição de senha com Supabase Auth (`@supabase/supabase-js` + `@supabase/ssr`, sessão em cookie). Rotas `(auth)/login|recuperar|redefinir`, callback `/auth/callback` (troca o código e volta para `next` interno), `POST /auth/signout` (botão Sair na navegação), proxy (`src/proxy.ts`) renovando a sessão e protegendo o grupo `(app)`, guard também no layout `(app)`, Server Actions com Zod (`src/features/auth/`) e mensagens genéricas anti-enumeração. Cadastro público desligado no `config.jsonc` local. Testes: unitários de schemas/actions/proxy/callback/signout com Supabase mockado (25 no total do projeto) e E2E Playwright `e2e/auth.spec.ts` (guard, erro de login, recuperação genérica, redefinir expirado) via `pnpm test:e2e`, fora do `verify`. Telas conferidas em 375px e 1280px.
 
 ## Pendente do dono
 - Planilhas de exemplo de cada plataforma, sem dados de compradores.
 - Responder as perguntas abertas em `docs/06-decisoes.md`.
 - Criar o repositório remoto e confirmar o CI (GitHub Actions): o workflow foi criado, mas ainda não foi executado em nenhum remoto.
-- Instalar Docker Desktop (requer admin/WSL2) e rodar `pnpm db:start` para comprovar a pilha Supabase local subindo do zero com um comando; depois regenerar os tipos com `pnpm db:types`.
+- Instalar Docker Desktop (requer admin/WSL2) e rodar `pnpm db:start` para comprovar a pilha Supabase local subindo do zero com um comando; depois regenerar os tipos com `pnpm db:types` e testar o fluxo de login ponta a ponta com sucesso (hoje coberto por mocks + E2E dos estados sem/contra o servidor de auth).
 
 ## Pegadinhas encontradas
 - `eslint-config-next@16.5.3` exige ESLint ≤ 9 (peer dos plugins) e TypeScript < 6.1: fixados `eslint@9.39.5` (marcado como deprecated pelo pnpm) e `typescript@5.9.3`, apesar de ESLint 10 e TS 7 existirem. Revisar quando `eslint-config-next` suportar as versões novas.
@@ -26,3 +27,5 @@ Próxima tarefa: T1.1
 - O Supabase CLI v3 usa `supabase/config.jsonc` (não `config.toml`) e o `supabase init` não cria `migrations/` nem `seed.sql` — ambos foram criados à parte (`migration new` e arquivo manual).
 - Edge/Chrome headless com `--window-size` têm largura mínima de janela (~500px) e cortam o screenshot em vez de emular 375px (foi o que pareceu um overflow da barra inferior na T0.3; o layout estava certo). Para conferir 375px de verdade, emular viewport (ex.: `playwright-core` + Chrome do sistema, fora do repo) e medir os elementos.
 - Vitest não resolve o alias `@/` do `tsconfig.json` sozinho: o alias foi declarado também em `vitest.config.ts` (`resolve.alias`).
+- Em `criarClienteServidor`, `cookies()` precisa vir antes da validação das envs do Supabase: no prerender do build, o acesso a cookies é o que marca a página como dinâmica; validar a env antes derruba o build sem `.env.local` (foi o que aconteceu na T1.1).
+- O caminho de sucesso do login/recuperação (GoTrue no ar) ainda não foi exercitado contra um Supabase real — sem Docker não há pilha local; os testes atuais são unitários mockados + E2E dos estados de erro/guard com env dummy no servidor de teste (`playwright.config.ts`). Completar com E2E de sucesso quando houver Supabase local.

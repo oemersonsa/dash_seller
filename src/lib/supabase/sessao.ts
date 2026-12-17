@@ -1,0 +1,59 @@
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
+import type { Database } from "./database.types";
+import { obterUrlEChaveSupabase } from "./env";
+
+const paginasPublicas = ["/login", "/recuperar", "/redefinir", "/auth/callback"];
+
+export async function atualizarSessao(
+  request: NextRequest,
+): Promise<NextResponse> {
+  let resposta = NextResponse.next({ request });
+  const { url, chaveAnonima } = obterUrlEChaveSupabase();
+
+  const supabase = createServerClient<Database>(url, chaveAnonima, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesParaDefinir) {
+        cookiesParaDefinir.forEach(({ name, value }) => {
+          request.cookies.set(name, value);
+        });
+        resposta = NextResponse.next({ request });
+        cookiesParaDefinir.forEach(({ name, value, options }) => {
+          resposta.cookies.set(name, value, options);
+        });
+      },
+    },
+  });
+
+  // getUser valida o token no servidor de auth; getSession lê só o cookie local.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const caminho = request.nextUrl.pathname;
+  const ehLeitura = request.method === "GET" || request.method === "HEAD";
+  const ehPaginaPublica = paginasPublicas.some(
+    (pagina) => caminho === pagina || caminho.startsWith(`${pagina}/`),
+  );
+
+  if (!user && !ehPaginaPublica && ehLeitura) {
+    const destino = new URL("/login", request.url);
+    if (caminho !== "/") {
+      destino.searchParams.set("next", caminho);
+    }
+    return NextResponse.redirect(destino);
+  }
+
+  if (
+    user &&
+    ehLeitura &&
+    (caminho === "/" || caminho === "/login" || caminho === "/recuperar")
+  ) {
+    return NextResponse.redirect(new URL("/painel", request.url));
+  }
+
+  return resposta;
+}
