@@ -19,6 +19,38 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"cancelamentos": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"data": string,"id": string,"motivo": string,"pedido_id": string,"responsavel": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"criado_em"?: string,"data": string,"id"?: string,"motivo": string,"pedido_id": string,"responsavel"?: string | null
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"criado_em"?: string,"data"?: string,"id"?: string,"motivo"?: string,"pedido_id"?: string,"responsavel"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "cancelamentos_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: true
+      referencedRelation: "pedidos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "cancelamentos_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: true
+      referencedRelation: "v_pedido_margem"
+      referencedColumns: ["pedido_id"]
+    },{
+      foreignKeyName: "cancelamentos_responsavel_fkey"
+      columns: ["responsavel"]
+isOneToOne: false
+      referencedRelation: "perfis_usuario"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"custos_produto": {
                   Row: {
                     "atualizado_em": string,"criado_em": string,"custo": number,"embalagem": number,"id": string,"produto_id": string,"vigente_desde": string
@@ -37,6 +69,44 @@ export type Database = {
 isOneToOne: false
       referencedRelation: "produtos"
       referencedColumns: ["id"]
+    }
+                  ]
+                },"devolucoes": {
+                  Row: {
+                    "atualizado_em": string,"condicao": string | null,"criado_em": string,"data_abertura": string,"data_conclusao": string | null,"id": string,"item_id": string,"motivo": string,"pedido_id": string,"quantidade": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"condicao"?: string | null,"criado_em"?: string,"data_abertura": string,"data_conclusao"?: string | null,"id"?: string,"item_id": string,"motivo": string,"pedido_id": string,"quantidade": number
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"condicao"?: string | null,"criado_em"?: string,"data_abertura"?: string,"data_conclusao"?: string | null,"id"?: string,"item_id"?: string,"motivo"?: string,"pedido_id"?: string,"quantidade"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "devolucoes_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "itens_pedido"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "devolucoes_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "v_itens_pedido_operador"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "devolucoes_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "pedidos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "devolucoes_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "v_pedido_margem"
+      referencedColumns: ["pedido_id"]
     }
                   ]
                 },"importacao_linhas": {
@@ -364,6 +434,9 @@ isOneToOne: false
             "buscar_pedidos":
 { Args: { "p_busca"?: string,"p_fim"?: string,"p_inicio"?: string,"p_loja_id"?: string,"p_pagina"?: number,"p_plataforma_id"?: string,"p_por_pagina"?: number,"p_status"?: string }; Returns: Json
                            },
+"concluir_devolucao":
+{ Args: { "p_condicao": string,"p_data_conclusao": string,"p_devolucao_id": string }; Returns: Json
+                           },
 "confirmar_importacao":
 { Args: { "p_importacao_id": string }; Returns: Json
                            },
@@ -392,6 +465,15 @@ isOneToOne: false
                            },
 "rank_status":
 { Args: { "p_status": string }; Returns: number
+                           },
+"recalcular_status_devolucao":
+{ Args: { "p_pedido_id": string }; Returns: undefined
+                           },
+"registrar_cancelamento":
+{ Args: { "p_data": string,"p_motivo": string,"p_pedido_id": string }; Returns: Json
+                           },
+"registrar_devolucao":
+{ Args: { "p_data_abertura": string,"p_item_id": string,"p_motivo": string,"p_pedido_id": string,"p_quantidade": number }; Returns: Json
                            },
 "resolver_pendencia":
 { Args: { "p_decisao"?: string,"p_pendencia_id": string }; Returns: Json
