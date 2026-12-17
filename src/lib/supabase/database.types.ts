@@ -197,6 +197,50 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"pendencias": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"detalhe": string,"id": string,"importacao_linha_id": string | null,"item_id": string | null,"pedido_id": string | null,"resolvida_em": string | null,"tipo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"criado_em"?: string,"detalhe": string,"id"?: string,"importacao_linha_id"?: string | null,"item_id"?: string | null,"pedido_id"?: string | null,"resolvida_em"?: string | null,"tipo": string
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"criado_em"?: string,"detalhe"?: string,"id"?: string,"importacao_linha_id"?: string | null,"item_id"?: string | null,"pedido_id"?: string | null,"resolvida_em"?: string | null,"tipo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pendencias_importacao_linha_id_fkey"
+      columns: ["importacao_linha_id"]
+isOneToOne: false
+      referencedRelation: "importacao_linhas"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pendencias_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "itens_pedido"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pendencias_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "v_itens_pedido_operador"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pendencias_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "pedidos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pendencias_pedido_id_fkey"
+      columns: ["pedido_id"]
+isOneToOne: false
+      referencedRelation: "v_pedido_margem"
+      referencedColumns: ["pedido_id"]
+    }
+                  ]
                 },"perfis_usuario": {
                   Row: {
                     "ativo": boolean,"atualizado_em": string,"criado_em": string,"id": string,"nome": string,"papel": string
@@ -345,6 +389,9 @@ isOneToOne: false
                            },
 "rank_status":
 { Args: { "p_status": string }; Returns: number
+                           },
+"resolver_pendencia":
+{ Args: { "p_decisao"?: string,"p_pendencia_id": string }; Returns: Json
                            }
           }
           Enums: {

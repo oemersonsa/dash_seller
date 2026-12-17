@@ -16,6 +16,7 @@ import {
   listarProdutos,
   listarSkus,
 } from "@/features/produtos/queries";
+import { contarPendenciasAbertas } from "@/features/pendencias/queries";
 import { buscarPerfilAtual } from "@/lib/auth/perfil";
 import { formatarData } from "@/lib/formatacao";
 
@@ -34,13 +35,15 @@ export default async function PaginaProdutos() {
   const podeEditar = atual ? papelEditaCatalogo(atual.papel) : false;
   const podeVerCustos = atual ? papelVeCusto(atual.papel) : false;
 
-  const [plataformas, lojas, produtos, skus, impostos] = await Promise.all([
-    listarPlataformas(),
-    listarLojas(),
-    listarProdutos(),
-    listarSkus(),
-    listarImpostos(),
-  ]);
+  const [plataformas, lojas, produtos, skus, impostos, skusSemVinculo] =
+    await Promise.all([
+      listarPlataformas(),
+      listarLojas(),
+      listarProdutos(),
+      listarSkus(),
+      listarImpostos(),
+      contarPendenciasAbertas("sku_sem_vinculo"),
+    ]);
   const custos = podeVerCustos ? await listarCustos() : [];
   const custosPorProduto = new Map<string, typeof custos>();
   for (const custo of custos) {
@@ -55,6 +58,22 @@ export default async function PaginaProdutos() {
       <p className="mt-2 text-tinta/70">
         Plataformas, lojas, produtos, SKUs, custos e impostos.
       </p>
+
+      {skusSemVinculo > 0 ? (
+        <p
+          role="alert"
+          className="mt-4 rounded-md border border-atencao bg-superficie px-3 py-2 text-sm text-atencao"
+        >
+          {skusSemVinculo} SKU(s) sem vínculo aguardando resolução em{" "}
+          <a
+            href="/pendencias"
+            className="font-medium underline underline-offset-4"
+          >
+            Pendências
+          </a>
+          .
+        </p>
+      ) : null}
 
       {podeEditar ? (
         <div className="mt-6 grid gap-4 md:grid-cols-2">

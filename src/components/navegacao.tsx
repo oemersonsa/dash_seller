@@ -9,6 +9,7 @@ import {
   Receipt,
   RotateCcw,
   Target,
+  TriangleAlert,
   Upload,
   Users,
   X,
@@ -34,6 +35,7 @@ const itensPrincipais: ItemNavegacao[] = [
 
 const itensMais: ItemNavegacao[] = [
   { href: "/devolucoes", rotulo: "Devoluções", icone: RotateCcw },
+  { href: "/pendencias", rotulo: "Pendências", icone: TriangleAlert },
   { href: "/produtos", rotulo: "Produtos", icone: Package },
   { href: "/relatorios", rotulo: "Relatórios", icone: FileText },
   { href: "/usuarios", rotulo: "Usuários", icone: Users },

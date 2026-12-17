@@ -15,6 +15,7 @@ describe("navegacao", () => {
     expect(html).toContain("Metas");
     expect(html).toContain("Mais");
     expect(html).toContain("Devoluções");
+    expect(html).toContain("Pendências");
     expect(html).toContain("Produtos");
     expect(html).toContain("Relatórios");
     expect(html).toContain("Usuários");
