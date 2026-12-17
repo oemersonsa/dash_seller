@@ -247,6 +247,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"metas": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"faturamento": number,"id": string,"margem": number | null,"mes": string,"plataforma_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"criado_em"?: string,"faturamento": number,"id"?: string,"margem"?: number | null,"mes": string,"plataforma_id"?: string | null
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"criado_em"?: string,"faturamento"?: number,"id"?: string,"margem"?: number | null,"mes"?: string,"plataforma_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "metas_plataforma_id_fkey"
+      columns: ["plataforma_id"]
+isOneToOne: false
+      referencedRelation: "plataformas"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"pedidos": {
                   Row: {
                     "atualizado_em": string,"criado_em": string,"data_venda": string,"id": string,"imposto_bps": number,"loja_id": string,"numero_externo": string,"qualidade": string | null,"status": string
@@ -411,6 +431,26 @@ isOneToOne: false
       columns: ["produto_id"]
 isOneToOne: false
       referencedRelation: "produtos"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"v_metas_operador": {
+                  Row: {
+                    "atualizado_em": string,"criado_em": string,"faturamento": number,"id": string,"mes": string,"plataforma_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                           "atualizado_em"?: string | null,"criado_em"?: string | null,"faturamento"?: number | null,"id"?: string | null,"mes"?: string | null,"plataforma_id"?: string | null
+                         }
+                        Update: {
+                           "atualizado_em"?: string | null,"criado_em"?: string | null,"faturamento"?: number | null,"id"?: string | null,"mes"?: string | null,"plataforma_id"?: string | null
+                         }
+                        Relationships: [
+                    {
+      foreignKeyName: "metas_plataforma_id_fkey"
+      columns: ["plataforma_id"]
+isOneToOne: false
+      referencedRelation: "plataformas"
       referencedColumns: ["id"]
     }
                   ]

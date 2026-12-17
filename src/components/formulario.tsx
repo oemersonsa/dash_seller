@@ -4,12 +4,14 @@ export function Campo({
   nome,
   tipo,
   completar,
+  defaultValue,
 }: {
   id: string;
   rotulo: string;
   nome: string;
   tipo: string;
   completar: string;
+  defaultValue?: string;
 }) {
   return (
     <div>
@@ -21,6 +23,7 @@ export function Campo({
         name={nome}
         type={tipo}
         autoComplete={completar}
+        defaultValue={defaultValue}
         required
         className="mt-1 flex min-h-11 w-full rounded-md border border-tinta/20 bg-superficie px-3 text-tinta placeholder:text-tinta/40"
       />

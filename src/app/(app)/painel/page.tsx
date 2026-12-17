@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatarBps, formatarCentavos, formatarComSinal } from "@/domain/dinheiro";
+import { calcularMetaDoMes } from "@/domain/metas";
 import {
   hojeEmSaoPaulo,
   montarComparacao,
@@ -8,6 +9,7 @@ import {
   diferencaDiasIso,
   formatarVariacaoBps,
   formatarVariacaoPontosPercentuais,
+  resolverPeriodo,
   variacaoBps,
   type GranularidadePeriodo,
 } from "@/domain/periodos";
@@ -16,6 +18,7 @@ import {
   buscarResumoPeriodo,
   buscarSeriePeriodo,
 } from "@/features/painel/queries";
+import { buscarMetaTotal } from "@/features/metas/queries";
 import { listarPendenciasAbertas } from "@/features/pendencias/queries";
 import { listarLojas, listarPlataformas } from "@/features/produtos/queries";
 import { buscarPerfilAtual } from "@/lib/auth/perfil";
@@ -126,6 +129,34 @@ export default async function PaginaPainel({
 
   const atual = await buscarPerfilAtual();
   const ehOperador = atual?.papel === "operador";
+
+  const mesAtualIso = resolverPeriodo("mes", hoje).inicio;
+  const metaTotal = await buscarMetaTotal(mesAtualIso);
+  const resumoMesAtual = metaTotal
+    ? await buscarResumoPeriodo({
+        inicio: `${mesAtualIso}T00:00:00-03:00`,
+        fimExclusivo: `${somarDiasIso(resolverPeriodo("mes", hoje).fim, 1)}T00:00:00-03:00`,
+        lojas: null,
+      })
+    : null;
+  const calculoMeta =
+    metaTotal && resumoMesAtual
+      ? calcularMetaDoMes({
+          realizado: resumoMesAtual.faturamento_liquido,
+          meta: metaTotal.faturamento,
+          mesIso: mesAtualIso,
+          hojeIso: hoje,
+        })
+      : null;
+  const calculoMetaMargem =
+    metaTotal && resumoMesAtual && !ehOperador && metaTotal.margem !== null
+      ? calcularMetaDoMes({
+          realizado: resumoMesAtual.margem ?? 0,
+          meta: metaTotal.margem,
+          mesIso: mesAtualIso,
+          hojeIso: hoje,
+        })
+      : null;
 
   const [plataformas, lojas] = await Promise.all([
     listarPlataformas(),
@@ -367,6 +398,35 @@ export default async function PaginaPainel({
           }
         />
       </dl>
+
+      {metaTotal && calculoMeta ? (
+        <section className="mt-4 rounded-md border border-tinta/10 bg-superficie p-4">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="font-semibold text-tinta">Meta do mês</h2>
+            <span className="text-tinta tabular-nums">
+              {calculoMeta.percentualBps !== null
+                ? formatarBps(calculoMeta.percentualBps)
+                : "sem meta"}
+            </span>
+          </div>
+          <div className="mt-2 h-2 rounded-md bg-fundo">
+            <div
+              className="h-2 rounded-md bg-primaria"
+              style={{
+                width: `${Math.min(100, Math.max(0, (calculoMeta.percentualBps ?? 0) / 100))}%`,
+              }}
+            />
+          </div>
+          <p className="mt-2 text-sm text-tinta/70 tabular-nums">
+            falta {formatarCentavos(calculoMeta.falta)} · necessário{" "}
+            {formatarCentavos(calculoMeta.necessarioPorDia)}/dia · projeção{" "}
+            {formatarCentavos(calculoMeta.projecao)}
+            {calculoMetaMargem && metaTotal.margem !== null
+              ? ` · margem ${calculoMetaMargem.percentualBps !== null ? formatarBps(calculoMetaMargem.percentualBps) : "sem base"} da meta de ${formatarCentavos(metaTotal.margem)}`
+              : ""}
+          </p>
+        </section>
+      ) : null}
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <section className="rounded-md border border-tinta/10 bg-superficie p-4 lg:col-span-2">
