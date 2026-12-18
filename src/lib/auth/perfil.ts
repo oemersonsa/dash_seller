@@ -11,17 +11,35 @@ export async function buscarPerfilAtual(): Promise<PerfilAtual | null> {
   const supabase = await criarClienteServidor();
   const {
     data: { user },
+    error: erroUsuario,
   } = await supabase.auth.getUser();
+  if (erroUsuario) {
+    console.error("[diagnostico-perfil] getUser falhou", {
+      mensagem: erroUsuario.message,
+    });
+  }
   if (!user) {
     return null;
   }
 
-  const { data } = await supabase
+  const { data, error: erroPerfil } = await supabase
     .from("perfis_usuario")
     .select("papel, ativo")
     .eq("id", user.id)
     .single();
+  if (erroPerfil) {
+    console.error("[diagnostico-perfil] select do perfil falhou", {
+      codigo: erroPerfil.code,
+      mensagem: erroPerfil.message,
+      usuarioIdPrefixo: user.id.slice(0, 8),
+    });
+  }
   if (!data) {
+    if (!erroPerfil) {
+      console.error("[diagnostico-perfil] nenhuma linha visivel (RLS?)", {
+        usuarioIdPrefixo: user.id.slice(0, 8),
+      });
+    }
     return null;
   }
 
