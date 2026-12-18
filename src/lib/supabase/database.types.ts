@@ -553,6 +553,9 @@ isOneToOne: false
 "resolver_pendencia":
 { Args: { "p_decisao"?: string,"p_pendencia_id": string }; Returns: Json
                            },
+"resolver_produto_sku":
+{ Args: { "p_loja_id": string,"p_sku_externo": string }; Returns: string
+                           },
 "resumo_periodo":
 { Args: { "p_fim": string,"p_inicio": string,"p_lojas"?: (string)[] }; Returns: Json
                            },

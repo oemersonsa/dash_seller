@@ -20,6 +20,7 @@ function criarBuilder(tabela: string) {
   return Object.assign(resultado, {
     select: () => criarBuilder(tabela),
     eq: () => criarBuilder(tabela),
+    in: () => criarBuilder(tabela),
     order: () => criarBuilder(tabela),
   });
 }
@@ -137,6 +138,21 @@ describe("criarPrevisualizacao", () => {
     if (resultado.ok) {
       expect(resultado.dados.importacaoId).toBe(ID_IMPORTACAO);
     }
+  });
+
+  it("cai para o modelo antes do primeiro traco quando nao ha vinculo exato", async () => {
+    mocks.dadosPorTabela["produtos"] = {
+      data: [{ id: ID_PRODUTO, sku_interno: "VC" }],
+      error: null,
+    };
+    const resultado = await criarPrevisualizacao(
+      entrada([linhaValida("VC-AZM-M")]),
+    );
+    expect(resultado.ok).toBe(true);
+    const params = mocks.chamadasRpc[0]?.params as {
+      p_linhas: { itens: { produto_id: string | null }[] }[];
+    };
+    expect(params.p_linhas[0]?.itens[0]?.produto_id).toBe(ID_PRODUTO);
   });
 
   it("envia as linhas em blocos de 500", async () => {

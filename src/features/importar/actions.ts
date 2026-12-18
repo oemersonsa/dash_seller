@@ -68,13 +68,44 @@ async function enriquecerProdutos(
     (vinculos ?? []).map((v) => [v.sku_externo, v.produto_id]),
   );
 
+  // Fallback pelo modelo: padrao Modelo-Cor-Tamanho (VC-AZM-M) resolve
+  // pelo sku_interno completo ou pelo trecho antes do primeiro traco.
+  const skusExternos = [
+    ...new Set(
+      linhas.flatMap((linha) =>
+        "erro" in linha ? [] : linha.itens.map((item) => item.sku_externo),
+      ),
+    ),
+  ];
+  const chavesInternas = [
+    ...new Set(
+      skusExternos.flatMap((sku) => [sku, sku.split("-")[0] ?? sku]),
+    ),
+  ];
+  const { data: produtosInternos } =
+    chavesInternas.length > 0
+      ? await supabase
+          .from("produtos")
+          .select("id, sku_interno")
+          .in("sku_interno", chavesInternas)
+      : { data: [] };
+  const produtoPorInterno = new Map(
+    (produtosInternos ?? []).map((p) => [p.sku_interno.toUpperCase(), p.id]),
+  );
+
   return linhas.map((linha) => {
     if ("erro" in linha) return linha;
     return {
       ...linha,
       itens: linha.itens.map((item) => ({
         ...item,
-        produto_id: produtoPorSku.get(item.sku_externo) ?? null,
+        produto_id:
+          produtoPorSku.get(item.sku_externo) ??
+          produtoPorInterno.get(item.sku_externo.toUpperCase()) ??
+          produtoPorInterno.get(
+            (item.sku_externo.split("-")[0] ?? item.sku_externo).toUpperCase(),
+          ) ??
+          null,
       })),
     };
   });

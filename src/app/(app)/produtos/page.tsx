@@ -175,6 +175,10 @@ export default async function PaginaProdutos() {
 
       <section className="mt-8 flex flex-col gap-3">
         <TituloSecao>SKUs das plataformas</TituloSecao>
+        <p className="text-sm text-tinta/60">
+          Sem vínculo exato, a importação usa o modelo antes do primeiro
+          traço (ex.: VC-AZM-M → VC) e registra o vínculo sozinha.
+        </p>
         {skus.length === 0 ? (
           <p className="text-tinta/70">Nenhum SKU vinculado.</p>
         ) : (
