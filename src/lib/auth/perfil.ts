@@ -14,7 +14,7 @@ export async function buscarPerfilAtual(): Promise<PerfilAtual | null> {
     error: erroUsuario,
   } = await supabase.auth.getUser();
   if (erroUsuario) {
-    console.error("[diagnostico-perfil] getUser falhou", {
+    console.error("[perfil] getUser falhou", {
       mensagem: erroUsuario.message,
     });
   }
@@ -28,7 +28,7 @@ export async function buscarPerfilAtual(): Promise<PerfilAtual | null> {
     .eq("id", user.id)
     .single();
   if (erroPerfil) {
-    console.error("[diagnostico-perfil] select do perfil falhou", {
+    console.error("[perfil] select do perfil falhou", {
       codigo: erroPerfil.code,
       mensagem: erroPerfil.message,
       usuarioIdPrefixo: user.id.slice(0, 8),
@@ -36,7 +36,7 @@ export async function buscarPerfilAtual(): Promise<PerfilAtual | null> {
   }
   if (!data) {
     if (!erroPerfil) {
-      console.error("[diagnostico-perfil] nenhuma linha visivel (RLS?)", {
+      console.error("[perfil] nenhuma linha visivel (RLS?)", {
         usuarioIdPrefixo: user.id.slice(0, 8),
       });
     }
