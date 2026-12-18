@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { PapelUsuario } from "@/domain/papeis";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
@@ -8,7 +9,10 @@ export type PerfilAtual = {
   ativo: boolean;
 };
 
-export async function buscarPerfilAtual(): Promise<PerfilAtual | null> {
+// cache() do React: uma busca por request, compartilhada entre
+// layout e pagina (sem repetir getUser + select do perfil).
+export const buscarPerfilAtual = cache(
+  async (): Promise<PerfilAtual | null> => {
   const supabase = await criarClienteServidor();
   const {
     data: { user },
@@ -44,13 +48,14 @@ export async function buscarPerfilAtual(): Promise<PerfilAtual | null> {
     return null;
   }
 
-  return {
-    usuarioId: user.id,
-    email: user.email ?? "",
-    papel: data.papel as PapelUsuario,
-    ativo: data.ativo,
-  };
-}
+    return {
+      usuarioId: user.id,
+      email: user.email ?? "",
+      papel: data.papel as PapelUsuario,
+      ativo: data.ativo,
+    };
+  },
+);
 
 // Retorna o perfil somente se a sessao estiver ativa num dos papeis dados.
 export async function exigirPapel(

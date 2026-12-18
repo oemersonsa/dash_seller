@@ -131,36 +131,10 @@ export default async function PaginaPainel({
   const ehOperador = atual?.papel === "operador";
 
   const mesAtualIso = resolverPeriodo("mes", hoje).inicio;
-  const metaTotal = await buscarMetaTotal(mesAtualIso);
-  const resumoMesAtual = metaTotal
-    ? await buscarResumoPeriodo({
-        inicio: `${mesAtualIso}T00:00:00-03:00`,
-        fimExclusivo: `${somarDiasIso(resolverPeriodo("mes", hoje).fim, 1)}T00:00:00-03:00`,
-        lojas: null,
-      })
-    : null;
-  const calculoMeta =
-    metaTotal && resumoMesAtual
-      ? calcularMetaDoMes({
-          realizado: resumoMesAtual.faturamento_liquido,
-          meta: metaTotal.faturamento,
-          mesIso: mesAtualIso,
-          hojeIso: hoje,
-        })
-      : null;
-  const calculoMetaMargem =
-    metaTotal && resumoMesAtual && !ehOperador && metaTotal.margem !== null
-      ? calcularMetaDoMes({
-          realizado: resumoMesAtual.margem ?? 0,
-          meta: metaTotal.margem,
-          mesIso: mesAtualIso,
-          hojeIso: hoje,
-        })
-      : null;
-
-  const [plataformas, lojas] = await Promise.all([
+  const [plataformas, lojas, metaTotal] = await Promise.all([
     listarPlataformas(),
     listarLojas(),
+    buscarMetaTotal(mesAtualIso),
   ]);
 
   let lojasFiltro: string[] | null = null;
@@ -183,7 +157,7 @@ export default async function PaginaPainel({
       ? "mes"
       : "dia";
 
-  const [resumoAtual, resumoComparado, serie, pendenciasAbertas] =
+  const [resumoAtual, resumoComparado, serie, pendenciasAbertas, resumoMesAtual] =
     await Promise.all([
       buscarResumoPeriodo({
         inicio: inicioIso(comparacao.atual.inicio),
@@ -202,7 +176,33 @@ export default async function PaginaPainel({
         lojas: lojasFiltro,
       }),
       listarPendenciasAbertas(),
+      metaTotal
+        ? buscarResumoPeriodo({
+            inicio: `${mesAtualIso}T00:00:00-03:00`,
+            fimExclusivo: `${somarDiasIso(resolverPeriodo("mes", hoje).fim, 1)}T00:00:00-03:00`,
+            lojas: null,
+          })
+        : Promise.resolve(null),
     ]);
+
+  const calculoMeta =
+    metaTotal && resumoMesAtual
+      ? calcularMetaDoMes({
+          realizado: resumoMesAtual.faturamento_liquido,
+          meta: metaTotal.faturamento,
+          mesIso: mesAtualIso,
+          hojeIso: hoje,
+        })
+      : null;
+  const calculoMetaMargem =
+    metaTotal && resumoMesAtual && !ehOperador && metaTotal.margem !== null
+      ? calcularMetaDoMes({
+          realizado: resumoMesAtual.margem ?? 0,
+          meta: metaTotal.margem,
+          mesIso: mesAtualIso,
+          hojeIso: hoje,
+        })
+      : null;
 
   const variacaoFaturamento = variacaoBps(
     resumoAtual.faturamento_liquido,

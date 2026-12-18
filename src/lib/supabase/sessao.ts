@@ -9,6 +9,30 @@ export async function atualizarSessao(
   request: NextRequest,
 ): Promise<NextResponse> {
   let resposta = NextResponse.next({ request });
+
+  // Sem cookie de sessao, nao chama o Auth: publicas passam e
+  // protegidas vao direto para o login.
+  const temCookieSessao = request.cookies
+    .getAll()
+    .some((cookie) => cookie.name.includes("-auth-token"));
+  if (!temCookieSessao) {
+    const caminhoLocal = request.nextUrl.pathname;
+    const ehLeituraLocal =
+      request.method === "GET" || request.method === "HEAD";
+    const ehPublicaLocal = paginasPublicas.some(
+      (pagina) =>
+        caminhoLocal === pagina || caminhoLocal.startsWith(`${pagina}/`),
+    );
+    if (!ehPublicaLocal && ehLeituraLocal) {
+      const destino = new URL("/login", request.url);
+      if (caminhoLocal !== "/") {
+        destino.searchParams.set("next", caminhoLocal);
+      }
+      return NextResponse.redirect(destino);
+    }
+    return resposta;
+  }
+
   const { url, chaveAnonima } = obterUrlEChaveSupabase();
 
   const supabase = createServerClient<Database>(url, chaveAnonima, {
