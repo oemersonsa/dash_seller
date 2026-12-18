@@ -4,8 +4,12 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Controle de vendas",
+  title: "Dash Seller",
   description: "Controle de vendas de marketplaces",
+  icons: {
+    icon: "/images/icone-dash-seller.png",
+    apple: "/images/icone-dash-seller.png",
+  },
 };
 
 const ibmPlexSans = IBM_Plex_Sans({

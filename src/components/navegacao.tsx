@@ -9,7 +9,6 @@ import {
   Receipt,
   RotateCcw,
   Target,
-  TrendingUp,
   TriangleAlert,
   Upload,
   Users,
@@ -62,14 +61,16 @@ export function Navegacao({ usuario }: { usuario?: UsuarioNavegacao }) {
     <>
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-tinta/10 bg-superficie print:hidden md:flex">
         <div className="flex h-16 items-center gap-3 border-b border-tinta/10 px-4">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primaria text-superficie">
-            <TrendingUp size={20} aria-hidden="true" />
-          </span>
+          <img
+            src="/images/icone-dash-seller.png"
+            alt=""
+            className="size-9 shrink-0 rounded-md object-cover"
+          />
           <span className="leading-tight">
-            <span className="block font-semibold text-tinta">
+            <span className="block font-semibold text-tinta">Dash Seller</span>
+            <span className="block text-xs text-tinta/60">
               Controle de vendas
             </span>
-            <span className="block text-xs text-tinta/60">Marketplaces</span>
           </span>
         </div>
         <nav aria-label="Principal" className="flex flex-col gap-1 p-3">
