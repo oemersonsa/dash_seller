@@ -3,36 +3,8 @@ import { montarExtrato, rotuloLancamento } from "@/domain/extrato";
 import { formatarData } from "@/lib/formatacao";
 import type { PedidoDetalhe } from "../queries";
 
-function LinhaExtrato({
-  rotulo,
-  detalhe,
-  valor,
-  forte,
-}: {
-  rotulo: string;
-  detalhe?: string;
-  valor: number;
-  forte?: boolean;
-}) {
-  return (
-    <li
-      className={`flex items-baseline justify-between gap-3 py-1.5 ${
-        forte ? "border-t border-tinta/15 font-semibold" : ""
-      }`}
-    >
-      <span>
-        <span className="text-tinta">{rotulo}</span>
-        {detalhe ? (
-          <span className="block text-xs text-tinta/60">{detalhe}</span>
-        ) : null}
-      </span>
-      <span className="text-tinta tabular-nums">
-        {formatarComSinal(valor)}
-      </span>
-    </li>
-  );
-}
-
+// Elemento marcante do detalhe (docs/04-visual.md): o extrato em
+// cascata, do valor vendido a margem, linha a linha.
 export function ExtratoPedido({ detalhe }: { detalhe: PedidoDetalhe }) {
   const extrato = montarExtrato({
     lancamentos: detalhe.lancamentos,
@@ -48,59 +20,90 @@ export function ExtratoPedido({ detalhe }: { detalhe: PedidoDetalhe }) {
   return (
     <section className="rounded-md border border-tinta/10 bg-superficie p-4">
       <h2 className="font-semibold text-tinta">Extrato do pedido</h2>
-      <ol className="mt-3 divide-y divide-tinta/5">
+
+      <ol className="relative ml-2 mt-4 space-y-3 border-l-2 border-primaria/25 pl-5">
         {detalhe.lancamentos.map((lancamento) => (
-          <LinhaExtrato
+          <li
             key={lancamento.id}
-            rotulo={rotuloLancamento(lancamento.tipo)}
-            detalhe={`${lancamento.origem} · ${lancamento.chaveOrigem} · ${formatarData(lancamento.data)}`}
-            valor={lancamento.valor}
-          />
+            className="relative flex items-baseline justify-between gap-3"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -left-6 top-2 size-2.5 rounded-full bg-primaria"
+            />
+            <span>
+              <span className="text-tinta">
+                {rotuloLancamento(lancamento.tipo)}
+              </span>
+              <span className="block text-xs text-tinta/60">
+                {lancamento.origem} · {lancamento.chaveOrigem} ·{" "}
+                {formatarData(lancamento.data)}
+              </span>
+            </span>
+            <span
+              className={`tabular-nums ${
+                lancamento.valor < 0 ? "text-negativo" : "text-tinta"
+              }`}
+            >
+              {formatarComSinal(lancamento.valor)}
+            </span>
+          </li>
         ))}
       </ol>
-      <ul className="mt-2">
-        <LinhaExtrato
-          rotulo="Total de lançamentos"
-          valor={extrato.totalLancamentos}
-          forte
-        />
-        {detalhe.margem ? (
-          <>
-            <LinhaExtrato
-              rotulo="Custo dos produtos"
-              valor={-(extrato.custoTotal ?? 0)}
-            />
-            <LinhaExtrato
-              rotulo="Embalagem"
-              valor={-(extrato.embalagemTotal ?? 0)}
-            />
-            <LinhaExtrato
-              rotulo={`Imposto (${formatarBps(detalhe.impostoBps)})`}
-              valor={-detalhe.margem.imposto_valor}
-            />
-            <li className="flex items-baseline justify-between gap-3 border-t border-tinta/15 py-2">
-              <span className="font-semibold text-tinta">
-                Margem{" "}
-                {detalhe.margem.margem_pct_bps !== null ? (
-                  <span className="text-sm text-tinta/60">
-                    ({formatarBps(detalhe.margem.margem_pct_bps)})
-                  </span>
-                ) : null}
-              </span>
-              <span className="font-semibold text-tinta tabular-nums">
-                {formatarComSinal(detalhe.margem.margem)}
+
+      <div className="mt-4 flex items-baseline justify-between gap-3 rounded-md bg-fundo px-3 py-2">
+        <span className="font-medium text-tinta">Total de lançamentos</span>
+        <span className="font-semibold text-tinta tabular-nums">
+          {formatarComSinal(extrato.totalLancamentos)}
+        </span>
+      </div>
+
+      {detalhe.margem ? (
+        <>
+          <ul className="mt-2 divide-y divide-tinta/5">
+            <li className="flex items-baseline justify-between gap-3 py-1.5">
+              <span className="text-tinta">Custo dos produtos</span>
+              <span className="text-negativo tabular-nums">
+                {formatarComSinal(-(extrato.custoTotal ?? 0))}
               </span>
             </li>
-          </>
-        ) : (
-          <p
-            role="note"
-            className="mt-3 rounded-md border border-atencao bg-superficie px-3 py-2 text-sm text-atencao"
-          >
-            Margem e custos não são exibidos para o seu perfil.
-          </p>
-        )}
-      </ul>
+            <li className="flex items-baseline justify-between gap-3 py-1.5">
+              <span className="text-tinta">Embalagem</span>
+              <span className="text-negativo tabular-nums">
+                {formatarComSinal(-(extrato.embalagemTotal ?? 0))}
+              </span>
+            </li>
+            <li className="flex items-baseline justify-between gap-3 py-1.5">
+              <span className="text-tinta">
+                Imposto ({formatarBps(detalhe.impostoBps)})
+              </span>
+              <span className="text-negativo tabular-nums">
+                {formatarComSinal(-detalhe.margem.imposto_valor)}
+              </span>
+            </li>
+          </ul>
+          <div className="mt-3 flex items-baseline justify-between gap-3 rounded-md border-t-2 border-primaria bg-primaria/5 px-3 py-2">
+            <span className="font-semibold text-tinta">
+              Margem{" "}
+              {detalhe.margem.margem_pct_bps !== null ? (
+                <span className="text-sm text-tinta/60">
+                  ({formatarBps(detalhe.margem.margem_pct_bps)})
+                </span>
+              ) : null}
+            </span>
+            <span className="text-lg font-semibold text-tinta tabular-nums">
+              {formatarComSinal(detalhe.margem.margem)}
+            </span>
+          </div>
+        </>
+      ) : (
+        <p
+          role="note"
+          className="mt-3 rounded-md border border-atencao bg-superficie px-3 py-2 text-sm text-atencao"
+        >
+          Margem e custos não são exibidos para o seu perfil.
+        </p>
+      )}
 
       {detalhe.margem?.margem_provisoria ? (
         <p

@@ -21,6 +21,16 @@ describe("navegacao", () => {
     expect(html).toContain("Usuários");
   });
 
+  it("mostra o usuario logado na lateral", () => {
+    const html = renderToString(
+      <Navegacao
+        usuario={{ email: "admin@exemplo.com", papel: "admin" }}
+      />,
+    );
+    expect(html).toContain("admin@exemplo.com");
+    expect(html).toContain("Admin");
+  });
+
   it("marca a rota atual com aria-current", () => {
     const html = renderToString(<Navegacao />);
     expect(html).toContain('href="/pedidos"');

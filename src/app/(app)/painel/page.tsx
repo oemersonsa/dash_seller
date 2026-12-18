@@ -231,6 +231,12 @@ export default async function PaginaPainel({
   return (
     <>
       <h1 className="text-2xl font-semibold text-tinta">Painel</h1>
+      <p className="mt-1 text-sm text-tinta/60 tabular-nums">
+        {formatarData(comparacao.atual.inicio)} –{" "}
+        {formatarData(comparacao.atual.fim)} · comparado com{" "}
+        {formatarData(periodoComparado.inicio)} –{" "}
+        {formatarData(periodoComparado.fim)}
+      </p>
 
       <form
         method="get"

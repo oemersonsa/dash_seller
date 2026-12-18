@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { formatarBps, formatarCentavos, formatarComSinal } from "@/domain/dinheiro";
-import { rotulosStatusPedido, statusPedido } from "@/domain/status";
+import {
+  rotulosStatusPedido,
+  statusPedido,
+  type StatusPedido,
+} from "@/domain/status";
 import {
   itensPorPagina,
   lerFiltros,
@@ -10,6 +14,27 @@ import { buscarPedidos } from "@/features/pedidos/queries";
 import { listarLojas } from "@/features/produtos/queries";
 import { buscarPerfilAtual } from "@/lib/auth/perfil";
 import { formatarDataHora } from "@/lib/formatacao";
+
+const classesStatus: Record<StatusPedido, string> = {
+  pendente: "border-tinta/20 bg-fundo text-tinta/70",
+  pago: "border-primaria/30 bg-primaria/10 text-primaria",
+  enviado: "border-primaria/30 bg-primaria/10 text-primaria",
+  entregue: "border-positivo/30 bg-positivo/10 text-positivo",
+  cancelado: "border-negativo/30 bg-negativo/10 text-negativo",
+  devolucao_aberta: "border-atencao/40 bg-atencao/10 text-atencao",
+  devolvido_parcial: "border-atencao/40 bg-atencao/10 text-atencao",
+  devolvido: "border-atencao/40 bg-atencao/10 text-atencao",
+};
+
+function SeloStatus({ status }: { status: StatusPedido }) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${classesStatus[status]}`}
+    >
+      {rotulosStatusPedido[status]}
+    </span>
+  );
+}
 
 export default async function PaginaPedidos({
   searchParams,
@@ -203,8 +228,8 @@ export default async function PaginaPedidos({
                   <td className="px-4 py-3 text-tinta">
                     {pedido.plataforma_nome} · {pedido.loja_nome}
                   </td>
-                  <td className="px-4 py-3 text-tinta">
-                    {rotulosStatusPedido[pedido.status]}
+                  <td className="px-4 py-3">
+                    <SeloStatus status={pedido.status} />
                   </td>
                   <td className="px-4 py-3 text-right text-tinta tabular-nums">
                     {formatarCentavos(pedido.faturamento_bruto)}
@@ -245,9 +270,9 @@ export default async function PaginaPedidos({
                       {formatarCentavos(pedido.faturamento_bruto)}
                     </span>
                   </span>
-                  <span className="text-sm text-tinta/70">
+                  <span className="flex items-center gap-2 text-sm text-tinta/70">
                     {pedido.plataforma_nome} · {pedido.loja_nome} ·{" "}
-                    {rotulosStatusPedido[pedido.status]}
+                    <SeloStatus status={pedido.status} />
                   </span>
                   {!ehOperador ? (
                     <span className="text-sm text-tinta tabular-nums">

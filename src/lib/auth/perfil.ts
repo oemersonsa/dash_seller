@@ -3,6 +3,7 @@ import { criarClienteServidor } from "@/lib/supabase/server";
 
 export type PerfilAtual = {
   usuarioId: string;
+  email: string;
   papel: PapelUsuario;
   ativo: boolean;
 };
@@ -45,6 +46,7 @@ export async function buscarPerfilAtual(): Promise<PerfilAtual | null> {
 
   return {
     usuarioId: user.id,
+    email: user.email ?? "",
     papel: data.papel as PapelUsuario,
     ativo: data.ativo,
   };

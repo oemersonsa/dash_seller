@@ -9,6 +9,7 @@ import {
   Receipt,
   RotateCcw,
   Target,
+  TrendingUp,
   TriangleAlert,
   Upload,
   Users,
@@ -18,7 +19,13 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { rotulosPapel, type PapelUsuario } from "@/domain/papeis";
 import { cn } from "@/lib/utils";
+
+export type UsuarioNavegacao = {
+  email: string;
+  papel: PapelUsuario;
+};
 
 type ItemNavegacao = {
   href: string;
@@ -45,7 +52,7 @@ function estaAtivo(caminho: string, href: string) {
   return caminho === href || caminho.startsWith(`${href}/`);
 }
 
-export function Navegacao() {
+export function Navegacao({ usuario }: { usuario?: UsuarioNavegacao }) {
   const caminho = usePathname() ?? "";
   const [maisAberto, setMaisAberto] = useState(false);
   const rotaMaisAtiva = itensMais.some((item) => estaAtivo(caminho, item.href));
@@ -54,8 +61,16 @@ export function Navegacao() {
   return (
     <>
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-tinta/10 bg-superficie print:hidden md:flex">
-        <div className="flex h-16 items-center border-b border-tinta/10 px-4">
-          <span className="font-semibold text-tinta">Controle de vendas</span>
+        <div className="flex h-16 items-center gap-3 border-b border-tinta/10 px-4">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primaria text-superficie">
+            <TrendingUp size={20} aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block font-semibold text-tinta">
+              Controle de vendas
+            </span>
+            <span className="block text-xs text-tinta/60">Marketplaces</span>
+          </span>
         </div>
         <nav aria-label="Principal" className="flex flex-col gap-1 p-3">
           {todosItens.map((item) => {
@@ -79,19 +94,27 @@ export function Navegacao() {
             );
           })}
         </nav>
-        <form
-          action="/auth/signout"
-          method="post"
-          className="mt-auto border-t border-tinta/10 p-3"
-        >
-          <button
-            type="submit"
-            className="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-medium text-tinta hover:bg-fundo"
-          >
-            <LogOut size={20} aria-hidden="true" />
-            Sair
-          </button>
-        </form>
+        <div className="mt-auto border-t border-tinta/10">
+          {usuario ? (
+            <div className="border-b border-tinta/10 px-4 py-3">
+              <p className="truncate text-sm font-medium text-tinta">
+                {usuario.email}
+              </p>
+              <p className="text-xs text-tinta/60">
+                {rotulosPapel[usuario.papel]}
+              </p>
+            </div>
+          ) : null}
+          <form action="/auth/signout" method="post" className="p-3">
+            <button
+              type="submit"
+              className="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-medium text-tinta hover:bg-fundo"
+            >
+              <LogOut size={20} aria-hidden="true" />
+              Sair
+            </button>
+          </form>
+        </div>
       </aside>
 
       {maisAberto ? (
@@ -99,6 +122,16 @@ export function Navegacao() {
           id="menu-mais"
           className="fixed inset-x-0 bottom-16 z-40 border-t border-tinta/10 bg-superficie print:hidden md:hidden"
         >
+          {usuario ? (
+            <div className="border-b border-tinta/10 px-4 py-3">
+              <p className="truncate text-sm font-medium text-tinta">
+                {usuario.email}
+              </p>
+              <p className="text-xs text-tinta/60">
+                {rotulosPapel[usuario.papel]}
+              </p>
+            </div>
+          ) : null}
           <nav aria-label="Mais" className="flex flex-col">
             {itensMais.map((item) => {
               const ativo = estaAtivo(caminho, item.href);

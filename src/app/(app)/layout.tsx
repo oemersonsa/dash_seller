@@ -15,7 +15,7 @@ export default async function LayoutAplicativo({
 
   return (
     <>
-      <Navegacao />
+      <Navegacao usuario={{ email: perfil.email, papel: perfil.papel }} />
       <div className="md:pl-60">
         <main className="mx-auto w-full max-w-6xl px-4 py-6 pb-28 md:pb-6">
           {children}
