@@ -1,4 +1,0 @@
-{
-  "$schema": "https://opencode.ai/config.json",
-  "instructions": ["STATUS.md", "docs/02-arquitetura.md"]
-}
